@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: go_psql_benchmark
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: myuser
+      POSTGRES_PASSWORD: mypassword
+      POSTGRES_DB: benchmark_db
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # ✨ เพิ่มส่วนนี้เข้าไปข้างล่างสุดครับ
+  redis:
+    image: redis:7-alpine
+    container_name: go_redis_cache
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:
